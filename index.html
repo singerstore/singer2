@@ -53,8 +53,53 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: #fbd982;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(30px, 3vw, 46px);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+    }
+    .brand-mark {
+      display: inline-block;
+      transform: skew(-8deg);
+    }
+    .christmas-copy {
+      position: absolute;
+      z-index: 2;
+      left: max(44px, calc((100% - 1280px) / 2));
+      top: 31%;
+      max-width: 520px;
+      pointer-events: none;
+    }
+    .christmas-copy p {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: clamp(13px, 1.1vw, 16px);
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+    .christmas-copy h1 {
+      max-width: 560px;
+      margin: 0;
+      color: var(--cream);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(54px, 7vw, 104px);
+      font-weight: 600;
+      letter-spacing: -4px;
+      line-height: .92;
+      text-shadow: 0 18px 50px rgba(0, 0, 0, .28);
     }
     .cta {
       display: inline-flex;
@@ -127,7 +172,23 @@
     }
     @media (max-width: 700px) {
       .header { width: calc(100% - 40px); height: 76px; }
+      .brand { font-size: 28px; letter-spacing: -1px; }
       .header .cta { min-height: 48px; padding: 0 17px; font-size: 10px; }
+      .christmas-copy {
+        left: 20px;
+        top: 112px;
+        max-width: calc(100% - 40px);
+      }
+      .christmas-copy p {
+        margin-bottom: 8px;
+        font-size: 11px;
+        letter-spacing: 3px;
+      }
+      .christmas-copy h1 {
+        max-width: 320px;
+        font-size: clamp(42px, 13vw, 58px);
+        letter-spacing: -2px;
+      }
       .scene {
         right: 50%;
         bottom: 78px;
@@ -150,8 +211,16 @@
 <body>
   <main class="hero">
     <header class="header">
+      <a class="brand" href="./" aria-label="VND88">
+        <span class="brand-mark">VND88</span>
+      </a>
       <a class="cta" href="https://vnd886.com/?cid=4077852" target="_blank" rel="noopener noreferrer">KHÁM PHÁ NGAY</a>
     </header>
+
+    <div class="christmas-copy" aria-label="Giáng sinh an lành">
+      <p>Chúc mừng</p>
+      <h1>Giáng Sinh An Lành</h1>
+    </div>
 
     <div class="scene" aria-label="Nhân vật Giáng sinh hoạt hình">
       <svg class="character" viewBox="0 0 620 720" role="img" aria-label="Nhân vật Giáng sinh dễ thương">
