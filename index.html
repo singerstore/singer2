@@ -1,1 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Chào đón mùa lễ hội cùng VND88 — không gian Noel lung linh, ấm áp và đầy cảm hứng.">
+  <title>VND88 — Mùa lễ hội diệu kỳ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #f3cf80;
+      --gold-light: #ffe8ad;
+      --cream: #f8f2e7;
+      --green: #07130f;
+      --muted: rgba(248, 242, 231, .7);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--green);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .hero {
+      position: relative;
+      min-height: 760px;
+      height: min(100svh, 960px);
+      overflow: hidden;
+      isolation: isolate;
+      background: #101b14;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: '';
+      background: url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=2400&q=88') center 46% / cover no-repeat;
+      transform: scale(1.035);
+      animation: reveal 1.4s ease-out both, drift 24s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: '';
+      background:
+        linear-gradient(90deg, rgba(4, 15, 11, .94) 0%, rgba(4, 15, 11, .78) 34%, rgba(4, 15, 11, .2) 74%, rgba(4, 15, 11, .12) 100%),
+        linear-gradient(0deg, #07130f 0%, transparent 28%, rgba(5, 14, 11, .16) 100%);
+    }
+    .site-header {
+      width: min(1280px, calc(100% - 88px));
+      height: 100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -2px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #fff0bd 5%, #e8ba5b 52%, #ffdf91 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(235, 190, 94, .16));
+    }
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 15px var(--gold);
+    }
+    .header-note {
+      color: rgba(255,255,255,.78);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .header-cta {
+      padding: 12px 19px;
+      border: 1px solid rgba(243,207,128,.72);
+      border-radius: 2px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-decoration: none;
+      transition: background .25s ease, color .25s ease, transform .25s ease;
+    }
+    .header-cta:hover { background: var(--gold); color: #172017; transform: translateY(-2px); }
+    .hero-content {
+      width: min(1280px, calc(100% - 88px));
+      margin: 0 auto;
+      padding-top: clamp(110px, 17vh, 185px);
+      animation: rise .9s .15s both;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 36px; height: 1px; content: ''; background: var(--gold); }
+    h1 {
+      max-width: 700px;
+      margin: 25px 0 20px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(56px, 7.7vw, 104px);
+      line-height: .99;
+      font-weight: 500;
+      letter-spacing: -3.2px;
+    }
+    h1 span { color: var(--gold-light); font-style: italic; }
+    .intro {
+      max-width: 450px;
+      margin: 0;
+      color: rgba(248,242,231,.78);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .actions { display: flex; align-items: center; gap: 22px; margin-top: 37px; }
+    .button {
+      position: relative;
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 17px;
+      padding: 0 25px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: linear-gradient(105deg, #f8dda0, #e6bb65);
+      box-shadow: 0 8px 32px rgba(226,181,91,.2);
+      color: #192017;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .button::after {
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 35%;
+      height: 200%;
+      content: '';
+      background: rgba(255,255,255,.35);
+      transform: rotate(25deg);
+      transition: left .5s ease;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 13px 36px rgba(226,181,91,.34); }
+    .button:hover::after { left: 125%; }
+    .button span, .button svg { position: relative; z-index: 1; }
+    .actions-note { color: rgba(255,255,255,.67); font-size: 12px; letter-spacing: .3px; }
+    .side-label {
+      position: absolute;
+      right: 42px;
+      bottom: 105px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,.65);
+      font-size: 9px;
+      letter-spacing: 3px;
+      writing-mode: vertical-rl;
+    }
+    .side-label::before { width: 1px; height: 44px; content: ''; background: var(--gold); }
+    .scroll-cue {
+      position: absolute;
+      bottom: 36px;
+      left: max(44px, calc((100% - 1280px) / 2));
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.56);
+      font-size: 9px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+    .scroll-cue i { display: block; width: 38px; height: 1px; background: var(--gold); }
+    .snow {
+      position: absolute;
+      z-index: 0;
+      inset: -20px 0 0;
+      pointer-events: none;
+      opacity: .63;
+      background-image:
+        radial-gradient(2px 2px at 40px 60px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 120px 190px, #fff, transparent),
+        radial-gradient(2px 2px at 240px 100px, #fff, transparent),
+        radial-gradient(1px 1px at 360px 270px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 480px 50px, #fff, transparent),
+        radial-gradient(2px 2px at 580px 210px, #fff, transparent);
+      background-size: 650px 330px;
+      animation: snowfall 18s linear infinite;
+    }
+    .moments { padding: 88px 44px 96px; background: #07130f; }
+    .moments-inner { width: min(1120px, 100%); margin: auto; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
+    .section-heading .eyebrow { font-size: 10px; }
+    h2 { margin: 14px 0 0; font: 500 clamp(32px, 4vw, 48px)/1.15 'Playfair Display', Georgia, serif; }
+    .section-copy { max-width: 370px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .moments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .moment {
+      min-height: 192px;
+      padding: 27px 25px;
+      border: 1px solid rgba(243,207,128,.16);
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+      transition: transform .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .moment:hover { transform: translateY(-5px); border-color: rgba(243,207,128,.48); background: rgba(243,207,128,.045); }
+    .moment-number { color: var(--gold); font-size: 10px; letter-spacing: 2px; }
+    .moment h3 { margin: 22px 0 9px; font: 500 21px 'Playfair Display', Georgia, serif; }
+    .moment p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .closing {
+      display: flex;
+      min-height: 255px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: radial-gradient(ellipse at center, rgba(190,143,57,.1), transparent 62%), #07130f;
+      text-align: center;
+    }
+    .closing p { margin: 0 0 22px; color: var(--gold); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+    .closing h2 { margin: 0 0 25px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px max(44px, calc((100% - 1120px) / 2)); border-top: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.42); font-size: 10px; letter-spacing: .5px; }
+    footer a { color: rgba(255,255,255,.62); text-decoration: none; }
+    @keyframes reveal { from { opacity: .4; } to { opacity: 1; } }
+    @keyframes drift { from { transform: scale(1.035) translateY(0); } to { transform: scale(1.08) translateY(-8px); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes snowfall { from { background-position: 0 -330px; } to { background-position: 0 660px; } }
+    @media (max-width: 700px) {
+      .hero { min-height: 720px; height: 100svh; max-height: 900px; }
+      .hero::before { background-position: 59% center; }
+      .hero::after { background: linear-gradient(90deg, rgba(4,15,11,.88), rgba(4,15,11,.45)), linear-gradient(0deg, #07130f 0%, transparent 45%); }
+      .site-header { width: calc(100% - 40px); height: 76px; }
+      .brand { font-size: 25px; }
+      .header-note { display: none; }
+      .header-cta { padding: 10px 12px; font-size: 9px; letter-spacing: 1px; }
+      .hero-content { width: calc(100% - 48px); padding-top: clamp(150px, 24vh, 205px); }
+      h1 { margin-top: 23px; font-size: clamp(55px, 13vw, 78px); letter-spacing: -2px; }
+      .intro { max-width: 360px; font-size: 13px; }
+      .actions { align-items: flex-start; flex-direction: column; gap: 14px; margin-top: 29px; }
+      .button { min-height: 53px; }
+      .side-label { right: 15px; bottom: 82px; font-size: 8px; }
+      .scroll-cue { left: 24px; bottom: 29px; }
+      .moments { padding: 68px 24px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 27px; }
+      .moments-grid { grid-template-columns: 1fr; gap: 10px; }
+      .moment { min-height: 0; padding: 21px; }
+      .moment h3 { margin-top: 15px; }
+      .closing { min-height: 230px; }
+      footer { padding: 19px 24px; flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="snow" aria-hidden="true"></div>
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="VND88 - Trang chủ"><span>VND88</span><i class="brand-mark" aria-hidden="true"></i></a>
+        <span class="header-note">A season to remember</span>
+        <a class="header-cta" href="https://vnd886.com/?cid=4077852" target="_blank" rel="noopener noreferrer">KHÁM PHÁ NGAY</a>
+      </header>
+      <div class="hero-content">
+        <div class="eyebrow">Mùa lễ hội đã đến</div>
+        <h1 id="hero-title">Chạm vào<br>mùa <span>diệu kỳ</span></h1>
+        <p class="intro">Một mùa Noel thật khác — nơi ánh đèn vàng khẽ thắp lên những khoảnh khắc ấm áp, tinh tế và đáng nhớ.</p>
+        <div class="actions">
+          <a class="button" href="https://vnd886.com/?cid=4077852" target="_blank" rel="noopener noreferrer">
+            <span>KHÁM PHÁ NGAY</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="actions-note">Gửi chút ấm áp đến mùa đông này</span>
+        </div>
+      </div>
+      <div class="side-label" aria-hidden="true">WONDERFUL MOMENTS</div>
+      <div class="scroll-cue" aria-hidden="true"><i></i> Kéo xuống khám phá</div>
+    </section>
 
+    <section class="moments" aria-labelledby="moments-title">
+      <div class="moments-inner">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Một chút nhiệm màu</div>
+            <h2 id="moments-title">Lưu giữ điều đẹp đẽ</h2>
+          </div>
+          <p class="section-copy">Tạm gác nhịp sống vội vàng, cùng tận hưởng vẻ đẹp dịu dàng của mùa lễ hội và những phút giây bên người thân yêu.</p>
+        </div>
+        <div class="moments-grid">
+          <article class="moment">
+            <span class="moment-number">01 / ÁNH SÁNG</span>
+            <h3>Đêm đông lung linh</h3>
+            <p>Ánh đèn ấm áp và sắc vàng tinh tế tạo nên không gian lễ hội đầy cuốn hút.</p>
+          </article>
+          <article class="moment">
+            <span class="moment-number">02 / CẢM HỨNG</span>
+            <h3>Khoảnh khắc nhiệm màu</h3>
+            <p>Một lời chúc, một nụ cười — đôi khi niềm vui đến từ những điều thật giản đơn.</p>
+          </article>
+          <article class="moment">
+            <span class="moment-number">03 / KẾT NỐI</span>
+            <h3>Gần nhau hơn</h3>
+            <p>Mùa Noel là dịp để sẻ chia, kết nối và cùng tạo nên những kỷ niệm đẹp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="closing" aria-label="Khám phá mùa lễ hội">
+      <p>Season's greetings</p>
+      <h2>Mùa đẹp nhất là mùa sẻ chia.</h2>
+      <a class="button" href="https://vnd886.com/?cid=4077852" target="_blank" rel="noopener noreferrer">
+        <span>KHÁM PHÁ NGAY</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+  </main>
+  <footer><span>© VND88 · Chúc bạn một mùa Noel an lành</span><a href="#home">Trở về đầu trang ↑</a></footer>
+</body>
+</html>
